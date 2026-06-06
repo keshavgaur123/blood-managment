@@ -1,0 +1,221 @@
+========================
+BLOOD MANAGEMENT BACKEND PLAN (LARAVEL)
+========================
+
+PROJECT TYPE:
+- Laravel REST API
+- PostgreSQL Database
+- Sanctum Authentication
+- Role-Based Access Control
+
+========================
+1. CORE SYSTEM OVERVIEW
+========================
+
+This backend will support:
+- Authentication (Login/Register)
+- Role management (admin, donor, hospital, organization)
+- Donor management
+- Hospital management
+- Blood donation tracking
+- Blood inventory management
+- Blood request system
+- Admin approval workflow
+
+========================
+2. REQUIRED PACKAGES
+========================
+
+Install Sanctum:
+composer require laravel/sanctum
+
+Publish:
+php artisan vendor:publish --provider="Laravel\\Sanctum\\SanctumServiceProvider"
+
+Run migrations:
+php artisan migrate
+
+========================
+3. DATABASE MODELS (ENTITIES)
+========================
+
+1. User
+- name
+- email
+- password
+- role (admin/donor/hospital/organization)
+
+2. Donor
+- user_id
+- blood_group
+- phone
+- address
+
+3. Hospital
+- user_id
+- name
+- address
+
+4. Donation
+- donor_id
+- blood_group
+- units
+- donated_at
+
+5. BloodInventory
+- blood_group
+- units_available
+
+6. BloodRequest
+- hospital_id
+- blood_group
+- units
+- status (pending/approved/rejected)
+
+========================
+4. AUTH SYSTEM
+========================
+
+Use Laravel Sanctum:
+
+Features:
+- Register user
+- Login user
+- Token-based authentication
+- Protected routes
+
+Login response:
+- user data
+- auth token
+
+========================
+5. ROLE SYSTEM
+========================
+
+Roles:
+- admin
+- donor
+- hospital
+- organization
+
+Middleware:
+- RoleMiddleware
+
+Rule:
+- restrict access based on user role
+
+Example:
+if user.role != allowed_role → 403 Unauthorized
+
+========================
+6. API STRUCTURE (routes/api.php)
+========================
+
+Public Routes:
+POST /register
+POST /login
+
+Protected Routes (auth:sanctum):
+
+GET /user
+
+Donor:
+GET/POST/PUT/DELETE /donors
+
+Hospital:
+GET/POST/PUT/DELETE /hospitals
+
+Donation:
+GET/POST/PUT/DELETE /donations
+
+Blood Inventory:
+GET/POST/PUT/DELETE /blood-inventory
+
+Blood Requests:
+GET/POST/PUT/DELETE /blood-requests
+
+========================
+7. CONTROLLERS
+========================
+
+AuthController
+- register()
+- login()
+
+DonorController
+HospitalController
+DonationController
+BloodInventoryController
+BloodRequestController
+
+Each controller:
+- index()
+- store()
+- show()
+- update()
+- destroy()
+
+========================
+8. BUSINESS LOGIC
+========================
+
+DONATION FLOW:
+- Donor creates donation
+- System increases BloodInventory
+
+REQUEST FLOW:
+- Hospital requests blood
+- Admin approves/rejects
+- If approved → decrease inventory
+
+========================
+9. BLOOD INVENTORY RULES
+========================
+
+On Donation:
+- blood_group match → increase units
+
+On Request Approval:
+- check available units
+- reduce inventory
+
+========================
+10. RESPONSE FORMAT STANDARD
+========================
+
+All API responses must follow:
+
+{
+  "status": true,
+  "message": "Success",
+  "data": {}
+}
+
+========================
+11. SECURITY
+========================
+
+- Sanctum token authentication
+- Role-based middleware protection
+- Validate all requests
+- Protect all routes except login/register
+
+========================
+12. FRONTEND INTEGRATION READY
+========================
+
+Frontend (React) will consume:
+- /login
+- /register
+- /user
+- CRUD APIs for all modules
+
+Token stored in:
+- localStorage
+
+Sent via:
+Authorization: Bearer <token>
+
+========================
+END OF PLAN
+========================

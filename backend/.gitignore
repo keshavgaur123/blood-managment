@@ -1,0 +1,71 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+*.iml
+
+# OS
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# NPM/Node
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn
+
+# PHP
+composer.lock
+.php_cs
+.php_cs.cache
+
+# Testing
+coverage/
+clover.xml
+.phpunit.cache/
+
+# Database
+database/database.sqlite
+*.sqlite
+*.sqlite3
+
+# Misc
+.rnd
+.bash_history
+*.pem
+.env.example.local
+
